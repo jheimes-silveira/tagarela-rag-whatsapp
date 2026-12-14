@@ -1,0 +1,24 @@
+{
+  "name": "tagarela-rag-whatsapp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "ingest": "node scripts/ingest.js",
+    "mcp:smoke": "node scripts/mcp-smoke.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@supabase/supabase-js": "2.120.0",
+    "dotenv": "18.0.10",
+    "fastify": "5.12.9",
+    "openai": "7.72.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.14",
+    "pg": "8.23.1",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,17 @@
+# Canal WhatsApp local (Evolution API) — somente o canal roda em contêiner (tech_spec §16).
+# Imagem pinada: atualize editando a tag abaixo. A sessão do número de teste persiste no volume nomeado.
+services:
+  evolution-api:
+    image: evoapicloud/evolution-api:v2.1.1
+    container_name: evolution_api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Mesma chave da instância usada pelo bot (EVOLUTION_API_KEY no .env)
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:-placeholder-trocar-no-env-local}
+    volumes:
+      - evolution_instances:/evolution/instances
+
+volumes:
+  evolution_instances:
